@@ -7,8 +7,6 @@
 
 #include <iostream>
 #include "Level.h"
-#include "Framework/AudioManager.h"
-#include "Framework/GameState.h"
 
 #ifndef SFML_VERSION_MAJOR
 	#error "SFML 3 is required for this framework."
@@ -78,12 +76,10 @@ int main()
 	window.setVerticalSyncEnabled(true);
 
 	// Initialise input and manager objects.
-	AudioManager audioManager;
 	Input input;
-	GameState gameState;
 
 	// Create level objects that may reference manager objects
-	Level level(window, input, gameState, audioManager);
+	Level level(window, input);
 
 	// Initialise objects for delta time
 	sf::Clock clock;
