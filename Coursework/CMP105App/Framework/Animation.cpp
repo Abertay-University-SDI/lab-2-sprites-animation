@@ -32,9 +32,9 @@ sf::IntRect Animation::getCurrentFrame()
 
 	if (m_isFlipped)
 	{
-		// We negate the width to flip the sprite horizontally
+		// We negate the width to flip the sprite horizontally and use the top-right, not top-left as origin.
 		m_frame = sf::IntRect(
-			{ m_frame.position.x, m_frame.position.y },
+			{ m_frame.position.x + m_frame.size.x, m_frame.position.y },
 			{ -m_frame.size.x, m_frame.size.y }
 		);
 	}
